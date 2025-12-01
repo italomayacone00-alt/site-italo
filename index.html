@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Simples — Ítalo</title>
+  <style>
+    :root{
+      --primario: #0b76ef;
+      --escuro: #0f1724;
+      --claro: #f7f9fc;
+      --card: #ffffff;
+      --radius: 12px;
+      --max-w: 1000px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f3f7fb 0%, #ffffff 100%);color:#111}
+    .container{max-width:var(--max-w);margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:var(--primario);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:16px;color:var(--escuro);text-decoration:none;font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:#334155}
+    .cta{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--primario);color:white;border-radius:10px;text-decoration:none;font-weight:700}
+
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px 0}
+
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea,button{padding:10px;border-radius:8px;border:1px solid #dbe6f0;font-size:14px}
+    button{background:var(--primario);color:white;border:none;cursor:pointer}
+
+    footer{margin-top:36px;padding:18px 0;color:#6b7280;text-align:center}
+
+    /* responsivo */
+    @media (max-width:800px){
+      .hero{grid-template-columns:1fr}
+      nav a{margin-left:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">IM</div>
+        <div>
+          <div style="font-weight:800">Site Simples</div>
+          <div style="font-size:12px;color:#6b7280">Uma página de exemplo</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Início</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Um site simples, funcional e fácil de editar</h1>
+          <p>Este site é um ponto de partida: altere textos, cores e estrutura para adaptá-lo ao seu projeto. Contém header, seções de recursos e um formulário de contato.</p>
+          <a class="cta" href="#contato">Fale comigo</a>
+
+          <div class="features" id="recursos" style="margin-top:18px">
+            <div class="card">
+              <h3>Design simples</h3>
+              <p>Layout limpo, responsivo e fácil de personalizar.</p>
+            </div>
+            <div class="card">
+              <h3>Rápido</h3>
+              <p>HTML e CSS puros: carrega rápido e funciona em qualquer lugar.</p>
+            </div>
+            <div class="card">
+              <h3>Fácil de editar</h3>
+              <p>Comente e altere o código sem depender de ferramentas.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Sobre</h3>
+          <p>Nome: Ítalo Mayacone<br/>Projeto: Exemplo de site simples<br/>Tecnologias: HTML, CSS e JavaScript (opcional)</p>
+          <hr style="margin:12px 0;border:none;border-top:1px solid #eef2f7"/>
+          <p style="font-size:14px;color:#475569">Quer adicionar mais seções, como portfólio, blog ou uma loja? Posso gerar isso também.</p>
+        </aside>
+      </section>
+
+      <section class="card" id="contato" style="margin-top:12px">
+        <h2>Contato</h2>
+        <p>Preencha e envie — o formulário não envia de verdade, mas o JavaScript abaixo mostra como integrar.</p>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Seu nome" required />
+          <input type="email" id="email" placeholder="Seu email" required />
+          <textarea id="message" rows="4" placeholder="Mensagem"></textarea>
+          <button type="submit">Enviar mensagem</button>
+        </form>
+        <div id="msg" style="margin-top:12px;color:green;display:none">Mensagem enviada (simulada) — obrigado!</div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Feito com ♥ — personalize como quiser.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simulação de envio de formulário
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const msg = document.getElementById('msg');
+      msg.style.display = 'block';
+      msg.textContent = `Obrigado, ${name}! Sua mensagem foi recebida (simulação).`;
+      // Aqui você poderia enviar para um backend usando fetch()
+    });
+  </script>
+</body>
+</html>
